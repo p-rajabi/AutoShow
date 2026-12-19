@@ -75,6 +75,7 @@ namespace CarSale.Controllers
         {
             var model = new IndexViewModel();
             model.SelectedVehicle = SelectedVehicleId;
+            GenerataData();
             model.ServiceJobs = ServiceJobs?.Where(x=>x.VehicleId == SelectedVehicleId).ToList();
             return View(model);
         }
