@@ -1,0 +1,36 @@
+﻿@model CarSale.Models.IndexViewModel
+@{
+    ViewData["Title"] = "Services";
+}
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Services done to the selected vehicle</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.ServiceJobs != null)
+        {
+            @foreach (var service in Model.ServiceJobs.Where(x => x.VehicleId == Model.SelectedVehicle))
+            {
+                <tr>
+                    <td>
+                        <div>
+                            <p>Service Name: @service.ServiceStatus</p>
+                            <p>Service Date: @service.CreatedAt.ToString("dddd, MMM d, yyyy")</p>
+                            <p>Service Cost: @service.HourlyRate.ToString("C")</p>
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+       
+        
+
+        
+        
+        
+
+    </tbody>
+</table>

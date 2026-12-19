@@ -1,4 +1,5 @@
-﻿@{
+﻿@model CarSale.Models.IndexViewModel
+@{
     ViewData["Title"] = "Home Page";
 }
 
@@ -6,3 +7,57 @@
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
 </div>
+
+<div class="row">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Dob</th>
+                <th>Vehicles</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Owners != null)
+            {
+                foreach (var OldOwner in Model.Owners)
+                {
+                    <tr>
+                        <td>@OldOwner.Name</td>
+                        <td>@OldOwner.Age</td>
+                        <td>@(OldOwner.Dob.HasValue ? @OldOwner.Dob.Value.ToString("dddd,MMM d,yyyy") : "")</td>
+                        <td>
+                            @if (Model.Vehicles != null)
+                            {
+                                foreach (var vehicle in Model.Vehicles.Where(v => v.OwnerId == OldOwner.Id))
+                                {
+
+                                    
+                                    <form action="@Url.Action("Services", "Home")" , method="post">
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                @vehicle.Make @vehicle.Model
+                                                <input type="hidden" id="SelectedVehicleId" name="SelectedVehicleId" value="@vehicle.Id" />
+                                            </div>
+                                            <div class="col-sm-3">
+                                                <button type="submit" id="btn-Services" class="btn btn-outline-success">Services</button>
+
+                                            </div>
+                                            
+                                        </div>
+                                    </form>
+
+                           
+                                 
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+          
+        </tbody>
+    </table>
+</div>
+

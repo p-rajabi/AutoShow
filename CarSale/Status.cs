@@ -4,9 +4,9 @@
     {
         NotStarted,
         Started,
-        Inprogress,
+        InProgress,
         Blocked,
-        Completed,
+        Finished,
         Ready,
         Paid,
     }
